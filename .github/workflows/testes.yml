@@ -14,6 +14,8 @@ jobs:
       - run: npx playwright test
         env:
           SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+      - run: node tests/motivos.js
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: capturas, path: capturas/, if-no-files-found: ignore }
