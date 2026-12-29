@@ -5,13 +5,22 @@
 **Autor:** Matheus Florindo de Deus · Desafio de projeto DIO · [Loja testada](https://www.saucedemo.com/)
 
 ## 📊 Ciclo 1 em números
-| Critérios de aceite | Casos | Aprovados | Não executados | Observações |
-|:-:|:-:|:-:|:-:|:-:|
-| 9 | 8 | 5 | 3 | 1 |
+| Critérios cobertos | Casos aprovados | Defeitos | Observações |
+|:-:|:-:|:-:|:-:|
+| 9 de 9 | 8 de 8 | 4 | 1 |
 
 [![Testes](https://github.com/matheusflorindo32/swaglabs-qa-manual/actions/workflows/testes.yml/badge.svg)](https://github.com/matheusflorindo32/swaglabs-qa-manual/actions/workflows/testes.yml)
 
-## 🔎 Achado
+## 🐞 Defeitos encontrados
+No `problem_user`, perfil com falhas propositais que a loja oferece para treino. O `standard_user` passou nas mesmas verificações.
+
+| ID | Defeito | Severidade | Esperado → obtido |
+|---|---|---|---|
+| BUG-04 | Sobrenome não aceita digitação no pedido | Crítica | preenchido → vazio |
+| BUG-03 | Parte dos produtos não entra no carrinho | Alta | 6 → 3 |
+| BUG-01 | Produtos com a mesma imagem | Alta | 6 imagens → 1 |
+| BUG-02 | Ordenação Z a A não funciona | Média | lista invertida → sem mudança |
+
 **OBS-01 (baixa):** com a tradução automática do navegador, a mensagem de acesso bloqueado fica cortada. Não verificado sem tradução.
 
 ![Mensagem cortada](evidencias/CT05-acesso-sem-login.png)
@@ -28,15 +37,15 @@
 |---|---|---|
 | CA01 | CT01 login sem usuário | ✅ Aprovado |
 | CA02 | CT02 login sem senha | ✅ Aprovado |
-| CA03 | CT06 login válido | ⏳ Não executado |
-| CA04 | CT07 usuário bloqueado | ⏳ Não executado |
+| CA03 | CT06 login válido | ✅ Aprovado (automação) |
+| CA04 | CT07 usuário bloqueado | ✅ Aprovado (automação) |
 | CA05, CA06 | CT03 carrinho | ✅ Aprovado (automação) |
-| CA07 | CT08 campos obrigatórios | ⏳ Não executado |
+| CA07 | CT08 campos obrigatórios | ✅ Aprovado (automação) |
 | CA08 | CT04 finalizar pedido | ✅ Aprovado (automação) |
 | CA09 | CT05 acesso sem login | ✅ Aprovado |
 
 ## 🤖 Automação (Playwright)
-CT01, CT02 e CT05 rodam a cada envio pelo GitHub Actions. CT03 e CT04 só rodam quando a variável `SAUCE_PASSWORD` está definida (localmente ou como *secret*); sem ela aparecem como ignorados.
+A cada envio, o GitHub Actions roda os 8 casos e 8 verificações comparativas de perfil. As 4 falhas do `problem_user` são marcadas como esperadas: se o comportamento mudar, a execução acusa. A senha vem do *secret* `SAUCE_PASSWORD`; sem ela, só CT01, CT02 e CT05 rodam.
 
 ```bash
 npm ci && npx playwright install chromium
