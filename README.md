@@ -16,7 +16,7 @@ No `problem_user`, perfil com falhas propositais que a loja oferece para treino.
 
 | ID | Defeito | Severidade | Esperado → obtido |
 |---|---|---|---|
-| BUG-04 | Sobrenome não aceita digitação no pedido | Crítica | preenchido → vazio |
+| BUG-04 | O digitado em Sobrenome vai para o campo Nome | Crítica | preenchido → vazio |
 | BUG-03 | Parte dos produtos não entra no carrinho | Alta | 6 → 3 |
 | BUG-01 | Produtos com a mesma imagem | Alta | 6 imagens → 1 |
 | BUG-02 | Ordenação Z a A não funciona | Média | lista invertida → sem mudança |
@@ -24,6 +24,23 @@ No `problem_user`, perfil com falhas propositais que a loja oferece para treino.
 **OBS-01 (baixa):** com a tradução automática do navegador, a mensagem de acesso bloqueado fica cortada. Não verificado sem tradução.
 
 ![Mensagem cortada](evidencias/CT05-acesso-sem-login.png)
+
+### Evidências
+**BUG-04**
+
+![BUG-04](evidencias/BUG-04.png)
+
+**BUG-03**
+
+![BUG-03](evidencias/BUG-03.png)
+
+**BUG-01**
+
+![BUG-01](evidencias/BUG-01.png)
+
+**BUG-02**
+
+![BUG-02](evidencias/BUG-02.png)
 
 ## 📦 Entregas do desafio
 | # | Documento | Conteúdo |
