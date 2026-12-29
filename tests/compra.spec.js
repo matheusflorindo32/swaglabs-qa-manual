@@ -1,15 +1,9 @@
 const { test, expect } = require('@playwright/test');
 
-// A senha nunca fica no código: vem da variável de ambiente SAUCE_PASSWORD.
-const senha = process.env.SAUCE_PASSWORD;
+const { senha, entrar } = require('./apoio');
 test.skip(!senha, 'Defina SAUCE_PASSWORD para executar os cenários de compra');
 
-test.beforeEach(async ({ page }) => {
-  await page.goto('/');
-  await page.getByTestId('username').fill('standard_user');
-  await page.getByTestId('password').fill(senha);
-  await page.getByTestId('login-button').click();
-});
+test.beforeEach(async ({ page }) => { await entrar(page); });
 
 async function adicionar(page) {
   const item = page.getByTestId('inventory-item').first();
