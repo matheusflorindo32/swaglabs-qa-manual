@@ -22,7 +22,9 @@ test('CT03 - adicionar produto ao carrinho (CA05, CA06)', async ({ page }) => {
   const preco = await adicionar(page);
   await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
   await page.getByTestId('shopping-cart-link').click();
-  await expect(page.getByTestId('inventory-item-price')).toHaveText(preco);
+  // espera o carrinho abrir e exige exatamente um item, com o preço do catálogo
+  await expect(page).toHaveURL(/cart\.html/);
+  await expect(page.getByTestId('inventory-item-price')).toHaveText([preco]);
 });
 
 test('CT04 - finalizar pedido (CA08)', async ({ page }) => {
