@@ -4,12 +4,44 @@
 
 **Autor:** Matheus Florindo de Deus · Desafio de projeto DIO · [Loja testada](https://www.saucedemo.com/)
 
-## 📦 Entregas
+## 📊 Ciclo 1 em números
+| Critérios de aceite | Casos | Aprovados | Não executados | Observações |
+|:-:|:-:|:-:|:-:|:-:|
+| 9 | 8 | 3 | 5 | 1 |
+
+[![Testes](https://github.com/matheusflorindo32/swaglabs-qa-manual/actions/workflows/testes.yml/badge.svg)](https://github.com/matheusflorindo32/swaglabs-qa-manual/actions/workflows/testes.yml)
+
+## 🔎 Achado
+**OBS-01 (baixa):** com a tradução automática do navegador, a mensagem de acesso bloqueado fica cortada. Não verificado sem tradução.
+
+![Mensagem cortada](evidencias/CT05-acesso-sem-login.png)
+
+## 📦 Entregas do desafio
 | # | Documento | Conteúdo |
 |---|---|---|
-| 1 | [Fluxo de trabalho e ciclo do bug](docs/01-fluxo-de-trabalho-e-ciclo-do-bug.pdf) | Status, responsáveis, severidade, critérios de pronto |
-| 2 | [User stories](docs/02-user-stories.pdf) | 2 épicos, 2 histórias, 8 critérios de aceite |
-| 3 | [Documentação de testes](docs/03-documentacao-de-testes.pdf) | Plano, mind map, 2 casos passo a passo, 2 em BDD, ciclo |
+| 1 | [Fluxo de trabalho e ciclo do bug](docs/01-fluxo-de-trabalho-e-ciclo-do-bug.pdf) | Status, responsáveis, severidade e critérios de pronto |
+| 2 | [User stories](docs/02-user-stories.pdf) | 2 épicos, 3 histórias, 9 critérios de aceite |
+| 3 | [Documentação de testes](docs/03-documentacao-de-testes.pdf) | Plano, mind map, passo a passo, BDD, evidências e rastreabilidade |
+
+## 🧭 Rastreabilidade
+| Critério | Caso | Situação manual |
+|---|---|---|
+| CA01 | CT01 login sem usuário | ✅ Aprovado |
+| CA02 | CT02 login sem senha | ✅ Aprovado |
+| CA03 | CT06 login válido | ⏳ Não executado |
+| CA04 | CT07 usuário bloqueado | ⏳ Não executado |
+| CA05, CA06 | CT03 carrinho | ⏳ Não executado |
+| CA07 | CT08 campos obrigatórios | ⏳ Não executado |
+| CA08 | CT04 finalizar pedido | ⏳ Não executado |
+| CA09 | CT05 acesso sem login | ✅ Aprovado |
+
+## 🤖 Automação (Playwright)
+CT01, CT02 e CT05 rodam a cada envio pelo GitHub Actions. CT03 e CT04 só rodam quando a variável `SAUCE_PASSWORD` está definida (localmente ou como *secret*); sem ela aparecem como ignorados.
+
+```bash
+npm ci && npx playwright install chromium
+npx playwright test
+```
 
 ## 🔄 Fluxo das histórias
 ```mermaid
@@ -27,14 +59,6 @@ flowchart LR
   A --> D[Adiado]
   R -- reaberto --> A
 ```
-
-## 🧪 Situação dos testes
-| Caso | O que verifica | Situação |
-|---|---|---|
-| CT01 | Login sem usuário | ✅ Aprovado |
-| CT02 | Login sem senha | ✅ Aprovado |
-| CT03 | Adicionar ao carrinho | ⏳ Não executado |
-| CT04 | Finalizar pedido | ⏳ Não executado |
 
 ## 🧭 Método
 Scrum, histórias revisadas por INVEST, critérios de aceite, testes funcionais manuais caixa-preta nos níveis de sistema e aceitação. Referências completas em cada PDF.

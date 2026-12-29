@@ -1,0 +1,1 @@
+{"name":"swaglabs-qa-manual","version":"1.1.0","private":true,"scripts":{"test":"playwright test"},"devDependencies":{"@playwright/test":"^1.66.1"}}
