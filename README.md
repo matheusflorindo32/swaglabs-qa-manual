@@ -7,7 +7,7 @@
 ## 📊 Ciclo 1 em números
 | Critérios de aceite | Casos | Aprovados | Não executados | Observações |
 |:-:|:-:|:-:|:-:|:-:|
-| 9 | 8 | 3 | 5 | 1 |
+| 9 | 8 | 5 | 3 | 1 |
 
 [![Testes](https://github.com/matheusflorindo32/swaglabs-qa-manual/actions/workflows/testes.yml/badge.svg)](https://github.com/matheusflorindo32/swaglabs-qa-manual/actions/workflows/testes.yml)
 
@@ -24,15 +24,15 @@
 | 3 | [Documentação de testes](docs/03-documentacao-de-testes.pdf) | Plano, mind map, passo a passo, BDD, evidências e rastreabilidade |
 
 ## 🧭 Rastreabilidade
-| Critério | Caso | Situação manual |
+| Critério | Caso | Situação |
 |---|---|---|
 | CA01 | CT01 login sem usuário | ✅ Aprovado |
 | CA02 | CT02 login sem senha | ✅ Aprovado |
 | CA03 | CT06 login válido | ⏳ Não executado |
 | CA04 | CT07 usuário bloqueado | ⏳ Não executado |
-| CA05, CA06 | CT03 carrinho | ⏳ Não executado |
+| CA05, CA06 | CT03 carrinho | ✅ Aprovado (automação) |
 | CA07 | CT08 campos obrigatórios | ⏳ Não executado |
-| CA08 | CT04 finalizar pedido | ⏳ Não executado |
+| CA08 | CT04 finalizar pedido | ✅ Aprovado (automação) |
 | CA09 | CT05 acesso sem login | ✅ Aprovado |
 
 ## 🤖 Automação (Playwright)
