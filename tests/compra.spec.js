@@ -19,6 +19,7 @@ test('CT03 - adicionar produto ao carrinho (CA05, CA06)', async ({ page }) => {
   // espera o carrinho abrir e exige exatamente um item, com o preço do catálogo
   await expect(page).toHaveURL(/cart\.html/);
   await expect(page.getByTestId('inventory-item-price')).toHaveText([preco]);
+  await page.screenshot({ path: 'capturas/CT03-carrinho.png' });
 });
 
 test('CT04 - finalizar pedido (CA08)', async ({ page }) => {
@@ -32,4 +33,5 @@ test('CT04 - finalizar pedido (CA08)', async ({ page }) => {
   await page.getByTestId('finish').click();
   await expect(page.getByTestId('complete-header')).toBeVisible();
   await expect(page.getByTestId('shopping-cart-badge')).toHaveCount(0);
+  await page.screenshot({ path: 'capturas/CT04-pedido-concluido.png' });
 });
